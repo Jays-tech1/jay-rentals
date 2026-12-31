@@ -1,1 +1,113 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAY RENTALS | Find Your Next Home</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#17243a}
+header{background:#102746;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#e8b94e}
+nav a{color:white;text-decoration:none;margin-left:15px}
+.hero{background:linear-gradient(135deg,#102746,#24547d);color:white;text-align:center;padding:65px 6%}
+.hero h1{font-size:clamp(32px,6vw,52px);margin:0 0 12px}
+.hero p{color:#dce6f2;font-size:17px}
+.search{background:white;max-width:850px;margin:30px auto 0;padding:15px;border-radius:12px;display:flex;gap:10px;flex-wrap:wrap}
+input,select{padding:14px;border:1px solid #ddd;border-radius:7px;flex:1;min-width:150px;font-size:15px}
+button{background:#e8b94e;color:#102746;border:0;padding:15px 22px;border-radius:7px;font-weight:bold}
+section{padding:45px 7%}
+h2{text-align:center;font-size:27px}
+.subtitle{text-align:center;color:#68778a}
+.empty{background:white;padding:35px 20px;border-radius:12px;text-align:center;margin:25px auto;max-width:700px;border:1px solid #e4e8ef}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:25px}
+.card{background:white;padding:22px;border-radius:10px;border:1px solid #e4e8ef}
+.card h3{color:#102746}
+footer{background:#102746;color:white;text-align:center;padding:30px 15px}
+footer p{color:#dce6f2}
+@media(max-width:600px){
+header{padding:16px 5%}
+nav a{font-size:12px;margin-left:7px}
+.hero{padding:50px 5%}
+.search{flex-direction:column}
+.search input,.search select,.search button{width:100%}
+section{padding:35px 5%}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">JAY <span>RENTALS</span></div>
+<nav>
+<a href="#properties">Properties</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>Find Your Next Home.</h1>
+<p>Discover rental properties across Liberia.</p>
+<div class="search">
+<input id="location" placeholder="Enter location">
+<select id="type">
+<option value="">All property types</option>
+<option>Single room</option>
+<option>1-bedroom apartment</option>
+<option>2-bedroom apartment</option>
+<option>3-bedroom house</option>
+<option>Commercial property</option>
+</select>
+<button onclick="searchHomes()">Search Homes</button>
+</div>
+</div>
+
+<section id="properties">
+<h2>Explore Rental Properties</h2>
+<p class="subtitle">Find a place that feels like home.</p>
+<div class="empty" id="results">
+<h3>Welcome to JAY RENTALS</h3>
+<p>Property listings will appear here as landlords and agents join our marketplace.</p>
+</div>
+</section>
+
+<section id="about">
+<h2>Connecting Liberia to Better Homes</h2>
+<p class="subtitle">A marketplace for tenants, landlords and property agents.</p>
+<div class="cards">
+<div class="card">
+<h3>For Tenants</h3>
+<p>Discover rental opportunities and find your next home.</p>
+</div>
+<div class="card">
+<h3>For Landlords</h3>
+<p>Showcase your available properties to more people.</p>
+</div>
+<div class="card">
+<h3>For Agents</h3>
+<p>Advertise rental properties and connect with tenants.</p>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="logo">JAY <span>RENTALS</span></div>
+<p>Find your next home.</p>
+<p>Serving Liberia. Built for everyone.</p>
+<p>© 2026 JAY RENTALS</p>
+</footer>
+
+<script>
+function searchHomes(){
+let location=document.getElementById("location").value;
+let type=document.getElementById("type").value;
+document.getElementById("results").innerHTML=
+"<h3>Search received!</h3><p>Property type: "+
+(type||"All types")+"</p><p>Location: "+
+(location||"All Liberia")+"</p><p>Listings will appear here when published.</p>";
+}
+</script>
+</body>
+</html>
+
