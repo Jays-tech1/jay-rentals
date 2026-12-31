@@ -1,0 +1,346 @@
+# jay-rentals
+Liberia's online rental marketplace.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jay's Properties & Estates | Liberia</title>
+<style>
+:root {
+  --blue:#102b50;
+  --gold:#d6a642;
+  --light:#f4f6f9;
+  --white:#fff;
+  --text:#243247;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:var(--text);
+}
+header {
+  background:var(--blue);
+  color:white;
+  padding:22px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.brand { font-size:22px; font-weight:bold; }
+.brand span { color:var(--gold); }
+nav a {
+  color:white;
+  text-decoration:none;
+  margin:0 9px;
+  font-size:14px;
+}
+.hero {
+  padding:65px 7%;
+  color:white;
+  background:linear-gradient(90deg,rgba(8,25,48,.92),rgba(8,25,48,.55)),
+  url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80') center/cover;
+}
+.hero h1 { font-size:38px; max-width:650px; }
+.hero p { font-size:17px; max-width:550px; line-height:1.6; }
+.search {
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  max-width:950px;
+  margin:-25px auto 30px;
+  position:relative;
+  box-shadow:0 5px 20px #0001;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+input,select,textarea {
+  padding:12px;
+  border:1px solid #d5dce5;
+  border-radius:6px;
+  font-size:14px;
+  width:100%;
+}
+.search input,.search select { flex:1; min-width:150px; }
+button {
+  background:var(--gold);
+  border:0;
+  padding:12px 20px;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+  color:#17263a;
+}
+button:hover { opacity:.88; }
+section { padding:25px 6%; }
+.section-title { color:var(--blue); }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card {
+  background:white;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 3px 12px #0000000d;
+}
+.card img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+}
+.card-body { padding:16px; }
+.price { color:#a87917; font-size:20px; font-weight:bold; }
+.muted { color:#718096; font-size:13px; }
+.form-box {
+  background:white;
+  max-width:650px;
+  padding:22px;
+  border-radius:10px;
+  margin:20px auto;
+}
+.form-box label {
+  display:block;
+  font-weight:bold;
+  margin:13px 0 6px;
+}
+.form-box button { margin-top:15px; }
+.hidden { display:none; }
+.notice {
+  padding:12px;
+  background:#fff5d9;
+  border-radius:6px;
+  margin:10px 0;
+}
+footer {
+  background:var(--blue);
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top:35px;
+}
+@media(max-width:600px) {
+  .hero h1 { font-size:29px; }
+  header { align-items:flex-start; }
+  nav { line-height:2; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">JAY'S <span>PROPERTIES & ESTATES</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#properties">Properties</a>
+    <a href="#post">Post Property</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Find a place to call home in Liberia.</h1>
+  <p>Discover houses, apartments, land and commercial properties. Connect with property owners and agents.</p>
+  <a href="#properties"><button>Explore Properties</button></a>
+</div>
+
+<div class="search">
+  <input id="searchLocation" placeholder="Search location or county">
+  <select id="searchType">
+    <option value="">All property types</option>
+    <option>Apartment</option>
+    <option>House</option>
+    <option>Land</option>
+    <option>Commercial</option>
+  </select>
+  <select id="searchPurpose">
+    <option value="">Rent or Sale</option>
+    <option>For Rent</option>
+    <option>For Sale</option>
+  </select>
+  <button onclick="searchProperties()">Search</button>
+</div>
+
+<section id="properties">
+  <h2 class="section-title">Available Properties</h2>
+  <p class="muted">Browse properties listed on Jay's Properties & Estates.</p>
+  <div class="grid" id="propertyGrid"></div>
+</section>
+
+<section id="post">
+  <h2 class="section-title">Post a Property</h2>
+  <div class="form-box">
+    <p>Enter your property information below. Listings submitted through this demo are saved in this browser only.</p>
+    <label>Property title</label>
+    <input id="title" placeholder="Example: Clean two-bedroom apartment">
+    <label>Property type</label>
+    <select id="type">
+      <option>Apartment</option>
+      <option>House</option>
+      <option>Land</option>
+      <option>Commercial</option>
+    </select>
+    <label>Purpose</label>
+    <select id="purpose">
+      <option>For Rent</option>
+      <option>For Sale</option>
+    </select>
+    <label>Price (USD or Liberian dollars)</label>
+    <input id="price" placeholder="Example: $250 per month">
+    <label>Location</label>
+    <input id="location" placeholder="Example: Paynesville, Montserrado">
+    <label>Contact phone / WhatsApp</label>
+    <input id="phone" placeholder="Enter contact number">
+    <label>Property description</label>
+    <textarea id="description" rows="4" placeholder="Describe the property, rooms, facilities and condition"></textarea>
+    <label>Property photo</label>
+    <input id="photo" type="file" accept="image/*">
+    <button onclick="addProperty()">Submit Property</button>
+    <p id="message" class="muted"></p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Contact Jay's Properties & Estates</h2>
+  <div class="form-box">
+    <p>Looking for a house, apartment, land or property management service?</p>
+    <p><b>WhatsApp:</b> 0887032257</p>
+    <p><b>Email:</b> pruhjay@gmail.com</p>
+    <p><b>Facebook:</b> Pruh Jay</p>
+  </div>
+</section>
+
+<footer>
+  <b>Jay's Properties & Estates</b>
+  <p>Helping people find a place to call home.</p>
+  <small>© 2026 Jay's Properties & Estates. All rights reserved.</small>
+</footer>
+
+<script>
+let properties = JSON.parse(localStorage.getItem("jayProperties") || "[]");
+
+function saveProperties() {
+  localStorage.setItem("jayProperties", JSON.stringify(properties));
+}
+
+function displayProperties(items = properties) {
+  const grid = document.getElementById("propertyGrid");
+  grid.innerHTML = "";
+
+  if (!items.length) {
+    grid.innerHTML = "<p>No properties have been posted yet.</p>";
+    return;
+  }
+
+  items.forEach((p) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = p.photo || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80";
+    img.alt = p.title;
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const heading = document.createElement("h3");
+    heading.textContent = p.title;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = p.price;
+
+    const details = document.createElement("p");
+    details.textContent = p.type + " • " + p.purpose;
+
+    const place = document.createElement("p");
+    place.className = "muted";
+    place.textContent = p.location;
+
+    const description = document.createElement("p");
+    description.textContent = p.description;
+
+    const contact = document.createElement("p");
+    contact.textContent = "Contact: " + p.phone;
+
+    body.append(heading, price, details, place, description, contact);
+    card.append(img, body);
+    grid.appendChild(card);
+  });
+}
+
+function addProperty() {
+  const title = document.getElementById("title").value.trim();
+  const price = document.getElementById("price").value.trim();
+  const location = document.getElementById("location").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const description = document.getElementById("description").value.trim();
+  const file = document.getElementById("photo").files[0];
+
+  if (!title || !price || !location || !phone) {
+    document.getElementById("message").textContent =
+      "Please fill in the title, price, location and contact number.";
+    return;
+  }
+
+  function finish(photoData) {
+    properties.unshift({
+      title,
+      type: document.getElementById("type").value,
+      purpose: document.getElementById("purpose").value,
+      price,
+      location,
+      phone,
+      description,
+      photo: photoData
+    });
+    saveProperties();
+    displayProperties();
+    document.getElementById("message").textContent = "Property added on this device.";
+    ["title","price","location","phone","description"].forEach(id => {
+      document.getElementById(id).value = "";
+    });
+    document.getElementById("photo").value = "";
+  }
+
+  if (file) {
+    if (!file.type.startsWith("image/")) {
+      document.getElementById("message").textContent = "Please select an image file.";
+      return;
+    }
+    if (file.size > 1500000) {
+      document.getElementById("message").textContent = "Please choose an image smaller than 1.5 MB.";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => finish(reader.result);
+    reader.readAsDataURL(file);
+  } else {
+    finish("");
+  }
+}
+
+function searchProperties() {
+  const location = document.getElementById("searchLocation").value.toLowerCase();
+  const type = document.getElementById("searchType").value;
+  const purpose = document.getElementById("searchPurpose").value;
+
+  const results = properties.filter(p =>
+    p.location.toLowerCase().includes(location) &&
+    (!type || p.type === type) &&
+    (!purpose || p.purpose === purpose)
+  );
+  displayProperties(results);
+}
+
+displayProperties();
+</script>
+</body>
+</html>
